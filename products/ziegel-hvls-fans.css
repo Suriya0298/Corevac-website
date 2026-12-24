@@ -80,21 +80,20 @@ body {
     pointer-events: none;
 }
 
-/* Dark video overlay */
 
+/* Lighter dark overlay */
 .ziegel-video-overlay {
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
 
-    background:
-        linear-gradient(
-            100deg,
-            rgba(4, 18, 32, 0.88) 0%,
-            rgba(5, 26, 45, 0.70) 55%,
-            rgba(5, 28, 48, 0.55) 100%
-        );
+    background: linear-gradient(
+        100deg,
+        rgba(4, 18, 32, 0.45) 0%,
+        rgba(5, 26, 45, 0.30) 55%,
+        rgba(5, 28, 48, 0.20) 100%
+    );
 }
 
 /* Subtle background grid */
