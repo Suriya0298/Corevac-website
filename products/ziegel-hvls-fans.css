@@ -1,7 +1,7 @@
 /* =========================================================
-   COREVAC | ZEIGEL HVLS FANS
+   COREVAC | ZIEGEL HVLS FANS
    Airflow-inspired product page styling
-   Keep this file at: products/zeigel-hvls-fans.css
+   Keep this file at: products/ziegel-hvls-fans.css
    ========================================================= */
 
 :root {
@@ -19,11 +19,11 @@
 }
 
 body { overflow-x: hidden; }
-.zeigel-hero *, .zeigel-intro *, .zeigel-models *,
-.zeigel-airflow-band *, .zeigel-benefits *, .zeigel-applications *,
-.zeigel-cta * { box-sizing: border-box; }
+.ziegel-hero *, .ziegel-intro *, .ziegel-models *,
+.ziegel-airflow-band *, .ziegel-benefits *, .ziegel-applications *,
+.ziegel-cta * { box-sizing: border-box; }
 
-.zeigel-hero {
+.ziegel-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -35,7 +35,7 @@ body { overflow-x: hidden; }
   display: flex;
   align-items: center;
 }
-.zeigel-hero::before {
+.ziegel-hero::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -46,7 +46,7 @@ body { overflow-x: hidden; }
   mask-image: linear-gradient(90deg, transparent, #000 70%);
   z-index: -1;
 }
-.zeigel-hero-grid {
+.ziegel-hero-grid {
   position: relative;
   z-index: 2;
   display: grid;
@@ -56,7 +56,7 @@ body { overflow-x: hidden; }
   padding-top: 75px;
   padding-bottom: 80px;
 }
-.zeigel-eyebrow {
+.ziegel-eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -65,18 +65,18 @@ body { overflow-x: hidden; }
   font-weight: 850;
   letter-spacing: 3px;
 }
-.zeigel-eyebrow span {
+.ziegel-eyebrow span {
   width: 28px;
   height: 2px;
   background: var(--z-red);
 }
-.zeigel-brandline {
+.ziegel-brandline {
   margin: 24px 0 12px;
   color: #b9d0df;
   font-size: 17px;
 }
-.zeigel-brandline strong { color: #fff; letter-spacing: 3px; }
-.zeigel-hero h1 {
+.ziegel-brandline strong { color: #fff; letter-spacing: 3px; }
+.ziegel-hero h1 {
   margin: 0;
   max-width: 700px;
   color: #fff;
@@ -85,17 +85,17 @@ body { overflow-x: hidden; }
   letter-spacing: -2.8px;
   font-weight: 850;
 }
-.zeigel-hero h1 span { color: #9bdff0; }
-.zeigel-lead {
+.ziegel-hero h1 span { color: #9bdff0; }
+.ziegel-lead {
   max-width: 610px;
   margin: 25px 0 28px;
   color: #c6d9e5;
   font-size: 17px;
   line-height: 1.75;
 }
-.zeigel-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.zeigel-actions .btn { min-height: 51px; }
-.zeigel-hero-note {
+.ziegel-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ziegel-actions .btn { min-height: 51px; }
+.ziegel-hero-note {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -105,7 +105,7 @@ body { overflow-x: hidden; }
   font-size: 12px;
   letter-spacing: .3px;
 }
-.zeigel-hero-note i {
+.ziegel-hero-note i {
   width: 4px; height: 4px; border-radius: 50%;
   background: var(--z-red);
 }
@@ -205,21 +205,21 @@ body { overflow-x: hidden; }
 @keyframes breeze { 0%,100% { translate: -8px 0; opacity: .3; } 50% { translate: 12px 0; opacity: .8; } }
 
 /* Intro */
-.zeigel-intro { padding-top: 88px; padding-bottom: 88px; background: #fff; }
-.zeigel-intro-grid {
+.ziegel-intro { padding-top: 88px; padding-bottom: 88px; background: #fff; }
+.ziegel-intro-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 85px;
   align-items: center;
 }
-.zeigel-intro h2, .zeigel-models h2, .zeigel-airflow-band h2,
-.zeigel-benefits h2, .zeigel-applications h2, .zeigel-cta h2 {
+.ziegel-intro h2, .ziegel-models h2, .ziegel-airflow-band h2,
+.ziegel-benefits h2, .ziegel-applications h2, .ziegel-cta h2 {
   margin: 0;
   font-size: clamp(36px, 4.5vw, 55px);
   line-height: 1.06;
   letter-spacing: -1.7px;
 }
-.zeigel-intro h2 span { color: #62899d; }
+.ziegel-intro h2 span { color: #62899d; }
 .section-kicker {
   margin-bottom: 15px;
   color: var(--z-red);
@@ -240,29 +240,29 @@ body { overflow-x: hidden; }
 }
 
 /* Models */
-.zeigel-models {
+.ziegel-models {
   padding: 88px 0 78px;
   color: #fff;
   background: linear-gradient(145deg, #071a2d, #0b2b43 72%, #0b354c);
 }
-.zeigel-models .section-kicker { color: #ff6970; }
+.ziegel-models .section-kicker { color: #ff6970; }
 .models-heading {
   display: flex; justify-content: space-between; align-items: end;
   gap: 30px; margin-bottom: 38px;
 }
-.zeigel-models h2 { color: #fff; }
-.zeigel-models .section-intro { margin: 14px 0 0; color: #b7cbd8; font-size: 15px; }
+.ziegel-models h2 { color: #fff; }
+.ziegel-models .section-intro { margin: 14px 0 0; color: #b7cbd8; font-size: 15px; }
 .model-heading-mark {
   color: #a7c4d2; font-size: 11px; letter-spacing: 2px; white-space: nowrap;
   padding-bottom: 8px;
 }
 .model-heading-mark b { color: var(--z-red); padding: 0 7px; }
-.zeigel-model-grid {
+.ziegel-model-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
   gap: 18px;
 }
-.zeigel-model-card {
+.ziegel-model-card {
   position: relative;
   overflow: hidden;
   padding: 27px 29px 23px;
@@ -271,14 +271,14 @@ body { overflow-x: hidden; }
   background: linear-gradient(145deg, rgba(255,255,255,.095), rgba(255,255,255,.035));
   transition: transform .25s ease, border-color .25s ease, background .25s ease;
 }
-.zeigel-model-card::after {
+.ziegel-model-card::after {
   content: "";
   position: absolute;
   width: 180px; height: 180px; right: -85px; top: -100px;
   border: 1px solid rgba(123,216,238,.18); border-radius: 50%;
   box-shadow: 0 0 0 22px rgba(123,216,238,.025), 0 0 0 44px rgba(123,216,238,.02);
 }
-.zeigel-model-card:hover {
+.ziegel-model-card:hover {
   transform: translateY(-4px);
   border-color: rgba(123,216,238,.55);
   background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.055));
@@ -315,20 +315,20 @@ body { overflow-x: hidden; }
 .model-spec-grid em {
   display: block; margin-top: 4px; color: #8fcddd; font-size: 10px; font-style: normal;
 }
-.zeigel-enquire {
+.ziegel-enquire {
   display: flex; justify-content: space-between; align-items: center;
   margin-top: 20px; padding-top: 14px;
   border-top: 1px solid rgba(255,255,255,.12);
   color: #fff; font-size: 12px; font-weight: 800; text-decoration: none;
 }
-.zeigel-enquire span { color: #ff6970; font-size: 19px; transition: transform .2s ease; }
-.zeigel-enquire:hover span { transform: translateX(5px); }
-.zeigel-spec-note {
+.ziegel-enquire span { color: #ff6970; font-size: 19px; transition: transform .2s ease; }
+.ziegel-enquire:hover span { transform: translateX(5px); }
+.ziegel-spec-note {
   margin: 20px 0 0; color: #9bb2c1; font-size: 11px; line-height: 1.6;
 }
 
 /* Airflow concept band */
-.zeigel-airflow-band {
+.ziegel-airflow-band {
   padding: 90px 0;
   color: #fff;
   background:
@@ -339,9 +339,9 @@ body { overflow-x: hidden; }
 .airflow-band-grid {
   display: grid; grid-template-columns: .85fr 1.15fr; gap: 65px; align-items: center;
 }
-.zeigel-airflow-band .section-kicker { color: #ff7b80; }
-.zeigel-airflow-band h2 span { color: #9de4f3; }
-.zeigel-airflow-band p {
+.ziegel-airflow-band .section-kicker { color: #ff7b80; }
+.ziegel-airflow-band h2 span { color: #9de4f3; }
+.ziegel-airflow-band p {
   max-width: 480px; margin: 22px 0 0; color: #c2dbe5; font-size: 14px; line-height: 1.8;
 }
 .coverage-graphic {
@@ -386,77 +386,77 @@ body { overflow-x: hidden; }
 .arrow-bottom { bottom: 5%; }
 
 /* Benefits and applications */
-.zeigel-benefits { padding: 88px 0; background: #f3f8fa; }
-.zeigel-benefits h2, .zeigel-applications h2 { color: var(--z-text); margin-bottom: 35px; }
-.zeigel-benefit-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
-.zeigel-benefit-grid article {
+.ziegel-benefits { padding: 88px 0; background: #f3f8fa; }
+.ziegel-benefits h2, .ziegel-applications h2 { color: var(--z-text); margin-bottom: 35px; }
+.ziegel-benefit-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
+.ziegel-benefit-grid article {
   padding: 25px 22px; border: 1px solid var(--z-line); border-radius: 9px;
   background: #fff; min-height: 190px;
 }
-.zeigel-benefit-grid article > span {
+.ziegel-benefit-grid article > span {
   display: inline-grid; place-items: center; width: 32px; height: 32px;
   border-radius: 50%; background: #e3f4f7; color: #17627a; font-size: 11px; font-weight: 900;
 }
-.zeigel-benefit-grid h3 { margin: 17px 0 8px; color: #172c3b; font-size: 17px; }
-.zeigel-benefit-grid p { margin: 0; color: var(--z-muted); font-size: 12px; line-height: 1.7; }
-.zeigel-applications { padding: 85px 0; background: #fff; }
-.zeigel-application-list { display: grid; grid-template-columns: repeat(4,1fr); gap: 11px; }
-.zeigel-application-list span {
+.ziegel-benefit-grid h3 { margin: 17px 0 8px; color: #172c3b; font-size: 17px; }
+.ziegel-benefit-grid p { margin: 0; color: var(--z-muted); font-size: 12px; line-height: 1.7; }
+.ziegel-applications { padding: 85px 0; background: #fff; }
+.ziegel-application-list { display: grid; grid-template-columns: repeat(4,1fr); gap: 11px; }
+.ziegel-application-list span {
   padding: 15px 17px; border: 1px solid var(--z-line); border-radius: 7px;
   color: #294457; background: #f8fbfc; font-size: 13px; font-weight: 700;
 }
-.zeigel-application-list span::before { content: "↗"; color: var(--z-red); margin-right: 9px; font-weight: 900; }
+.ziegel-application-list span::before { content: "↗"; color: var(--z-red); margin-right: 9px; font-weight: 900; }
 
 /* CTA */
-.zeigel-cta {
+.ziegel-cta {
   padding: 75px 0;
   color: #fff;
   background: linear-gradient(115deg, #071a2d, #103b59);
 }
-.zeigel-cta-wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: center; }
-.zeigel-cta .section-kicker { color: #ff777d; }
-.zeigel-cta h2 { max-width: 720px; color: #fff; font-size: clamp(32px,4vw,47px); }
-.zeigel-cta p { max-width: 650px; margin: 17px 0 0; color: #b9ccd8; font-size: 14px; line-height: 1.8; }
-.zeigel-cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.zeigel-cta-actions .btn { min-width: 190px; }
-.zeigel-phone, .zeigel-mail { color: #e5f1f6; text-decoration: none; font-size: 14px; font-weight: 700; }
-.zeigel-phone:hover, .zeigel-mail:hover { color: #ff777d; }
+.ziegel-cta-wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: center; }
+.ziegel-cta .section-kicker { color: #ff777d; }
+.ziegel-cta h2 { max-width: 720px; color: #fff; font-size: clamp(32px,4vw,47px); }
+.ziegel-cta p { max-width: 650px; margin: 17px 0 0; color: #b9ccd8; font-size: 14px; line-height: 1.8; }
+.ziegel-cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.ziegel-cta-actions .btn { min-width: 190px; }
+.ziegel-phone, .ziegel-mail { color: #e5f1f6; text-decoration: none; font-size: 14px; font-weight: 700; }
+.ziegel-phone:hover, .ziegel-mail:hover { color: #ff777d; }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .zeigel-hero-grid { grid-template-columns: 1fr  .8fr; gap: 10px; }
-  .zeigel-intro-grid, .airflow-band-grid { gap: 38px; }
+  .ziegel-hero-grid { grid-template-columns: 1fr  .8fr; gap: 10px; }
+  .ziegel-intro-grid, .airflow-band-grid { gap: 38px; }
   .model-spec-grid { grid-template-columns: repeat(2,1fr); }
-  .zeigel-benefit-grid { grid-template-columns: repeat(2,1fr); }
-  .zeigel-application-list { grid-template-columns: repeat(2,1fr); }
+  .ziegel-benefit-grid { grid-template-columns: repeat(2,1fr); }
+  .ziegel-application-list { grid-template-columns: repeat(2,1fr); }
 }
 @media (max-width: 768px) {
-  .zeigel-hero { min-height: auto; }
-  .zeigel-hero-grid { grid-template-columns: 1fr; padding-top: 62px; padding-bottom: 55px; }
-  .zeigel-hero h1 { font-size: clamp(43px, 11vw, 62px); }
+  .ziegel-hero { min-height: auto; }
+  .ziegel-hero-grid { grid-template-columns: 1fr; padding-top: 62px; padding-bottom: 55px; }
+  .ziegel-hero h1 { font-size: clamp(43px, 11vw, 62px); }
   .airflow-visual { width: min(82vw, 390px); margin-top: 5px; }
-  .zeigel-hero-note { line-height: 1.8; }
-  .zeigel-intro, .zeigel-models, .zeigel-airflow-band, .zeigel-benefits, .zeigel-applications { padding-top: 65px; padding-bottom: 65px; }
-  .zeigel-intro-grid, .airflow-band-grid, .zeigel-cta-wrap { grid-template-columns: 1fr; gap: 30px; }
+  .ziegel-hero-note { line-height: 1.8; }
+  .ziegel-intro, .ziegel-models, .ziegel-airflow-band, .ziegel-benefits, .ziegel-applications { padding-top: 65px; padding-bottom: 65px; }
+  .ziegel-intro-grid, .airflow-band-grid, .ziegel-cta-wrap { grid-template-columns: 1fr; gap: 30px; }
   .models-heading { display: block; }
   .model-heading-mark { margin-top: 18px; }
-  .zeigel-model-grid { grid-template-columns: 1fr; }
+  .ziegel-model-grid { grid-template-columns: 1fr; }
   .coverage-graphic { min-height: 300px; }
   .coverage-floor { height: 230px; }
-  .zeigel-cta-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .ziegel-cta-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
 }
 @media (max-width: 480px) {
-  .zeigel-hero-grid { padding-top: 48px; }
-  .zeigel-eyebrow { font-size: 10px; letter-spacing: 2px; }
-  .zeigel-actions { flex-direction: column; align-items: stretch; }
-  .zeigel-actions .btn { width: 100%; }
-  .zeigel-hero-note { font-size: 10px; gap: 8px; }
-  .zeigel-model-card { padding: 22px 18px 19px; }
+  .ziegel-hero-grid { padding-top: 48px; }
+  .ziegel-eyebrow { font-size: 10px; letter-spacing: 2px; }
+  .ziegel-actions { flex-direction: column; align-items: stretch; }
+  .ziegel-actions .btn { width: 100%; }
+  .ziegel-hero-note { font-size: 10px; gap: 8px; }
+  .ziegel-model-card { padding: 22px 18px 19px; }
   .model-size-line { gap: 8px; flex-wrap: wrap; }
   .model-size-line strong { font-size: 24px; }
   .model-spec-grid { gap: 8px; }
   .model-spec-grid > div { padding: 12px 9px; }
   .model-spec-grid strong { font-size: 15px; }
-  .zeigel-benefit-grid, .zeigel-application-list { grid-template-columns: 1fr; }
-  .zeigel-cta-actions { flex-direction: column; align-items: flex-start; }
+  .ziegel-benefit-grid, .ziegel-application-list { grid-template-columns: 1fr; }
+  .ziegel-cta-actions { flex-direction: column; align-items: flex-start; }
 }
