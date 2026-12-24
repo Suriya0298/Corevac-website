@@ -2,6 +2,7 @@
 /* =========================================================
    COREVAC | ZIEGEL HVLS FANS
    Premium industrial product page
+   Video background hero version
    File: products/ziegel-hvls-fans.css
    ========================================================= */
 
@@ -34,7 +35,7 @@ body {
 }
 
 /* =========================================================
-   HERO SECTION
+   HERO SECTION – VIDEO BACKGROUND
    ========================================================= */
 
 .ziegel-hero {
@@ -42,26 +43,57 @@ body {
   isolation: isolate;
   overflow: hidden;
   color: var(--z-white);
-  background:
-    radial-gradient(ellipse at 78% 42%, rgba(83,190,218,.18), transparent 34%),
-    linear-gradient(120deg, #061827 0%, #09243b 55%, #0b3550 100%);
+  background: linear-gradient(120deg, #061827, #0b3550);
   min-height: 620px;
   display: flex;
   align-items: center;
 }
 
+/* Actual ZIEGEL fan video */
+
+.ziegel-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.4;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Dark overlay for professional appearance */
+
+.ziegel-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 19, 32, 0.88) 0%,
+    rgba(5, 27, 44, 0.68) 48%,
+    rgba(5, 27, 44, 0.45) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Subtle industrial grid */
+
 .ziegel-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: .22;
+  opacity: 0.16;
   background-image:
     linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
   background-size: 54px 54px;
-  mask-image: linear-gradient(90deg, transparent, #000 70%);
   z-index: -1;
+  pointer-events: none;
 }
+
+/* Hero content layout */
 
 .ziegel-hero-grid {
   position: relative;
@@ -151,152 +183,7 @@ body {
   background: var(--z-red);
 }
 
-/* =========================================================
-   HERO FAN ANIMATION
-   Fan starts small, expands, then rotates continuously.
-   ========================================================= */
-
-.airflow-visual {
-  position: relative;
-  width: min(100%, 510px);
-  aspect-ratio: 1;
-  margin: 0 auto;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-}
-
-.airflow-ring {
-  position: absolute;
-  border: 1px solid rgba(153,226,243,.25);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.ring-a {
-  width: 90%;
-  height: 90%;
-  animation: ringPulse 4s ease-in-out infinite;
-}
-
-.ring-b {
-  width: 68%;
-  height: 68%;
-  border-style: dashed;
-  animation: orbit 36s linear infinite;
-}
-
-.airflow-lines {
-  position: absolute;
-  width: 112%;
-  height: 35%;
-  border-top: 1px solid rgba(123,216,238,.34);
-  border-bottom: 1px solid rgba(123,216,238,.2);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.line-a {
-  animation: breeze 7s ease-in-out infinite;
-}
-
-.line-b {
-  transform: rotate(24deg);
-  opacity: .55;
-  animation: breeze 9s ease-in-out infinite reverse;
-}
-
-/* Main fan */
-
-.fan-graphic {
-  position: relative;
-  width: 66%;
-  height: 66%;
-  border-radius: 50%;
-  filter: drop-shadow(0 18px 28px rgba(0,0,0,.22));
-
-  /* Two separate animations:
-     1. Continuous rotation
-     2. One-time expansion */
-
-  animation-name: fanTurn, fanExpand;
-  animation-duration: 24s, 1.8s;
-  animation-timing-function: linear, cubic-bezier(.16,.75,.25,1);
-  animation-delay: 1.8s, 0s;
-  animation-iteration-count: infinite, 1;
-  animation-fill-mode: none, both;
-}
-
-/* Fan blades */
-
-.fan-blade {
-  position: absolute;
-  left: 46%;
-  top: 4%;
-  width: 8%;
-  height: 46%;
-  transform-origin: 50% 100%;
-  border-radius: 80% 80% 18% 18%;
-  background: linear-gradient(
-    90deg,
-    #dce9ed,
-    #8fb2c1 55%,
-    #eaf5f7
-  );
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
-}
-
-.blade-1 { transform: rotate(0deg); }
-.blade-2 { transform: rotate(60deg); }
-.blade-3 { transform: rotate(120deg); }
-.blade-4 { transform: rotate(180deg); }
-.blade-5 { transform: rotate(240deg); }
-.blade-6 { transform: rotate(300deg); }
-
-/* Central hub */
-
-.fan-hub {
-  position: absolute;
-  width: 19%;
-  height: 19%;
-  left: 40.5%;
-  top: 40.5%;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: #fff;
-  background: linear-gradient(145deg, #e92a32, #a80e19);
-  border: 5px solid #dce9ed;
-  box-shadow: 0 0 0 8px rgba(7,26,45,.5);
-  font-size: clamp(13px, 2vw, 21px);
-  font-weight: 900;
-}
-
-.airflow-caption {
-  position: absolute;
-  bottom: 2%;
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 12px 17px;
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 8px;
-  background: rgba(5,23,38,.72);
-  backdrop-filter: blur(8px);
-  z-index: 3;
-}
-
-.airflow-caption strong {
-  color: #fff;
-  font-size: 18px;
-  letter-spacing: 2px;
-}
-
-.airflow-caption span {
-  color: #a9c6d5;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
+/* Decorative hero orbits */
 
 .airflow-orbit {
   position: absolute;
@@ -327,70 +214,782 @@ body {
   height: 110px;
   border-radius: 50% 50% 0 0;
   background: rgba(123,216,238,.06);
-}
-
-/* Animation keyframes */
-
-@keyframes fanExpand {
-  0% {
-    width: 32%;
-    height: 32%;
-    opacity: .35;
-  }
-
-  65% {
-    width: 72%;
-    height: 72%;
-    opacity: 1;
-  }
-
-  85% {
-    width: 63%;
-    height: 63%;
-  }
-
-  100% {
-    width: 66%;
-    height: 66%;
-    opacity: 1;
-  }
-}
-
-@keyframes fanTurn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes breeze {
-  0%, 100% {
-    translate: -8px 0;
-    opacity: .3;
-  }
-
-  50% {
-    translate: 12px 0;
-    opacity: .8;
-  }
-}
-
-@keyframes ringPulse {
-  0%, 100% {
-    transform: scale(.97);
-    opacity: .5;
-  }
-
-  50% {
-    transform: scale(1.04);
-    opacity: 1;
-  }
+  pointer-events: none;
 }
 
 /* =========================================================
    INTRO SECTION
+   ========================================================= */
+
+.ziegel-intro {
+  padding-top: 88px;
+  padding-bottom: 88px;
+  background: #fff;
+}
+
+.ziegel-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px;
+  align-items: center;
+}
+
+.ziegel-intro h2,
+.ziegel-models h2,
+.ziegel-airflow-band h2,
+.ziegel-benefits h2,
+.ziegel-applications h2,
+.ziegel-cta h2 {
+  margin: 0;
+  font-size: clamp(36px, 4.5vw, 55px);
+  line-height: 1.06;
+  letter-spacing: -1.7px;
+}
+
+.ziegel-intro h2 span {
+  color: #62899d;
+}
+
+.section-kicker {
+  margin-bottom: 15px;
+  color: var(--z-red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.intro-copy p {
+  color: var(--z-muted);
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 0 0 15px;
+}
+
+.intro-highlight {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 23px;
+  padding: 15px 17px;
+  border-left: 3px solid var(--z-red);
+  background: #f2f7f9;
+  color: #29465a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.highlight-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d9f1f6;
+  color: #14617b;
+  font-size: 20px;
+}
+
+/* =========================================================
+   PRODUCT MODELS
+   ========================================================= */
+
+.ziegel-models {
+  padding: 88px 0 78px;
+  color: #fff;
+  background: linear-gradient(
+    145deg,
+    #071a2d,
+    #0b2b43 72%,
+    #0b354c
+  );
+}
+
+.ziegel-models .section-kicker {
+  color: #ff6970;
+}
+
+.models-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 38px;
+}
+
+.ziegel-models h2 {
+  color: #fff;
+}
+
+.ziegel-models .section-intro {
+  margin: 14px 0 0;
+  color: #b7cbd8;
+  font-size: 15px;
+}
+
+.model-heading-mark {
+  color: #a7c4d2;
+  font-size: 11px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  padding-bottom: 8px;
+}
+
+.model-heading-mark b {
+  color: var(--z-red);
+  padding: 0 7px;
+}
+
+.ziegel-model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 18px;
+}
+
+.ziegel-model-card {
+  position: relative;
+  overflow: hidden;
+  padding: 27px 29px 23px;
+  border: 1px solid rgba(190,224,237,.18);
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.095),
+    rgba(255,255,255,.035)
+  );
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    background .25s ease;
+}
+
+.ziegel-model-card::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -85px;
+  top: -100px;
+  border: 1px solid rgba(123,216,238,.18);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 22px rgba(123,216,238,.025),
+    0 0 0 44px rgba(123,216,238,.02);
+  pointer-events: none;
+}
+
+.ziegel-model-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(123,216,238,.55);
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.13),
+    rgba(255,255,255,.055)
+  );
+}
+
+.featured-model {
+  border-color: rgba(231,25,32,.65);
+}
+
+.model-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #a9c5d4;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.6px;
+}
+
+.model-diameter {
+  color: #9de4f3;
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.model-size-line {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  margin: 13px 0 23px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.model-size-line strong {
+  color: #fff;
+  font-size: 27px;
+  letter-spacing: -.5px;
+}
+
+.model-size-line span {
+  color: #a9bdca;
+  font-size: 12px;
+}
+
+.model-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+}
+
+.model-spec-grid > div {
+  min-width: 0;
+  padding: 13px 10px;
+  border-radius: 7px;
+  background: rgba(3,18,31,.35);
+}
+
+.model-spec-grid small {
+  display: block;
+  color: #9eb8c7;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.model-spec-grid strong {
+  display: block;
+  margin-top: 7px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.model-spec-grid em {
+  display: block;
+  margin-top: 4px;
+  color: #8fcddd;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.ziegel-enquire {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.ziegel-enquire span {
+  color: #ff6970;
+  font-size: 19px;
+  transition: transform .2s ease;
+}
+
+.ziegel-enquire:hover span {
+  transform: translateX(5px);
+}
+
+.ziegel-spec-note {
+  margin: 20px 0 0;
+  color: #9bb2c1;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   AIRFLOW CONCEPT BAND
+   ========================================================= */
+
+.ziegel-airflow-band {
+  padding: 90px 0;
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 75% 50%,
+      rgba(76,177,202,.2),
+      transparent 34%
+    ),
+    linear-gradient(115deg, #0b3048, #0d4961);
+  overflow: hidden;
+}
+
+.airflow-band-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.ziegel-airflow-band .section-kicker {
+  color: #ff7b80;
+}
+
+.ziegel-airflow-band h2 span {
+  color: #9de4f3;
+}
+
+.ziegel-airflow-band p {
+  max-width: 480px;
+  margin: 22px 0 0;
+  color: #c2dbe5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.coverage-graphic {
+  min-height: 340px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 13px;
+  background: rgba(2,21,35,.25);
+}
+
+.coverage-label {
+  color: #a9dce8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.coverage-floor {
+  position: relative;
+  height: 260px;
+  margin: 7px auto;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 32px,
+      rgba(255,255,255,.06) 33px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 32px,
+      rgba(255,255,255,.06) 33px
+    );
+  overflow: hidden;
+}
+
+.coverage-circle {
+  position: absolute;
+  width: 235px;
+  height: 235px;
+  border-radius: 50%;
+  border: 1px dashed rgba(140,225,241,.55);
+  box-shadow:
+    0 0 0 26px rgba(123,216,238,.035),
+    0 0 0 52px rgba(123,216,238,.025);
+}
+
+.coverage-fan {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 50%;
+  background: rgba(7,37,55,.9);
+  display: grid;
+  place-items: center;
+}
+
+.coverage-fan span {
+  position: absolute;
+  width: 15px;
+  height: 48px;
+  top: 10px;
+  left: 51px;
+  transform-origin: 50% 49px;
+  border-radius: 90% 90% 20% 20%;
+  background: linear-gradient(90deg,#d6edf2,#6e9eae);
+}
+
+.coverage-fan span:nth-child(2) {
+  transform: rotate(60deg);
+}
+
+.coverage-fan span:nth-child(3) {
+  transform: rotate(120deg);
+}
+
+.coverage-fan span:nth-child(4) {
+  transform: rotate(180deg);
+}
+
+.coverage-fan span:nth-child(5) {
+  transform: rotate(240deg);
+}
+
+.coverage-fan span:nth-child(6) {
+  transform: rotate(300deg);
+}
+
+.coverage-fan b {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: var(--z-red);
+  border: 3px solid #d7e8ed;
+  font-size: 12px;
+}
+
+.coverage-arrow {
+  position: absolute;
+  color: #a2e6f1;
+  font-size: 30px;
+  opacity: .9;
+}
+
+.arrow-left {
+  left: 17%;
+  top: 35%;
+  transform: rotate(-15deg);
+}
+
+.arrow-right {
+  right: 17%;
+  top: 35%;
+  transform: rotate(15deg);
+}
+
+.arrow-bottom {
+  bottom: 5%;
+}
+
+/* =========================================================
+   BENEFITS
+   ========================================================= */
+
+.ziegel-benefits {
+  padding: 88px 0;
+  background: #f3f8fa;
+}
+
+.ziegel-benefits h2,
+.ziegel-applications h2 {
+  color: var(--z-text);
+  margin-bottom: 35px;
+}
+
+.ziegel-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.ziegel-benefit-grid article {
+  padding: 25px 22px;
+  border: 1px solid var(--z-line);
+  border-radius: 9px;
+  background: #fff;
+  min-height: 190px;
+}
+
+.ziegel-benefit-grid article > span {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e3f4f7;
+  color: #17627a;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.ziegel-benefit-grid h3 {
+  margin: 17px 0 8px;
+  color: #172c3b;
+  font-size: 17px;
+}
+
+.ziegel-benefit-grid p {
+  margin: 0;
+  color: var(--z-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   APPLICATIONS
+   ========================================================= */
+
+.ziegel-applications {
+  padding: 85px 0;
+  background: #fff;
+}
+
+.ziegel-application-list {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 11px;
+}
+
+.ziegel-application-list span {
+  padding: 15px 17px;
+  border: 1px solid var(--z-line);
+  border-radius: 7px;
+  color: #294457;
+  background: #f8fbfc;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ziegel-application-list span::before {
+  content: "↗";
+  color: var(--z-red);
+  margin-right: 9px;
+  font-weight: 900;
+}
+
+/* =========================================================
+   CALL TO ACTION
+   ========================================================= */
+
+.ziegel-cta {
+  padding: 75px 0;
+  color: #fff;
+  background: linear-gradient(115deg, #071a2d, #103b59);
+}
+
+.ziegel-cta-wrap {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.ziegel-cta .section-kicker {
+  color: #ff777d;
+}
+
+.ziegel-cta h2 {
+  max-width: 720px;
+  color: #fff;
+  font-size: clamp(32px,4vw,47px);
+}
+
+.ziegel-cta p {
+  max-width: 650px;
+  margin: 17px 0 0;
+  color: #b9ccd8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ziegel-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ziegel-cta-actions .btn {
+  min-width: 190px;
+}
+
+.ziegel-phone,
+.ziegel-mail {
+  color: #e5f1f6;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ziegel-phone:hover,
+.ziegel-mail:hover {
+  color: #ff777d;
+}
+
+/* =========================================================
+   RESPONSIVE – TABLETS
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .ziegel-hero-grid {
+    grid-template-columns: 1.05fr .8fr;
+    gap: 10px;
+  }
+
+  .ziegel-intro-grid,
+  .airflow-band-grid {
+    gap: 38px;
+  }
+
+  .model-spec-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .ziegel-benefit-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .ziegel-application-list {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+}
+
+/* =========================================================
+   RESPONSIVE – MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .ziegel-hero {
+    min-height: auto;
+  }
+
+  .ziegel-hero-video {
+    object-position: center;
+    opacity: 0.4;
+  }
+
+  .ziegel-video-overlay {
+    background: rgba(4,19,32,.78);
+  }
+
+  .ziegel-hero-grid {
+    grid-template-columns: 1fr;
+    padding-top: 62px;
+    padding-bottom: 55px;
+  }
+
+  .ziegel-hero h1 {
+    font-size: clamp(43px, 11vw, 62px);
+  }
+
+  .ziegel-hero-note {
+    line-height: 1.8;
+  }
+
+  .ziegel-intro,
+  .ziegel-models,
+  .ziegel-airflow-band,
+  .ziegel-benefits,
+  .ziegel-applications {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .ziegel-intro-grid,
+  .airflow-band-grid,
+  .ziegel-cta-wrap {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .models-heading {
+    display: block;
+  }
+
+  .model-heading-mark {
+    margin-top: 18px;
+  }
+
+  .ziegel-model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coverage-graphic {
+    min-height: 300px;
+  }
+
+  .coverage-floor {
+    height: 230px;
+  }
+
+  .ziegel-cta-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+}
+
+/* =========================================================
+   RESPONSIVE – SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  .ziegel-hero-grid {
+    padding-top: 48px;
+  }
+
+  .ziegel-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .ziegel-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ziegel-actions .btn {
+    width: 100%;
+  }
+
+  .ziegel-hero-note {
+    font-size: 10px;
+    gap: 8px;
+  }
+
+  .ziegel-model-card {
+    padding: 22px 18px 19px;
+  }
+
+  .model-size-line {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .model-size-line strong {
+    font-size: 24px;
+  }
+
+  .model-spec-grid {
+    gap: 8px;
+  }
+
+  .model-spec-grid > div {
+    padding: 12px 9px;
+  }
+
+  .model-spec-grid strong {
+    font-size: 15px;
+  }
+
+  .ziegel-benefit-grid,
+  .ziegel-application-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ziegel-cta-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+/* =========================================================
+   ACCESSIBILITY – REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ziegel-hero-video {
+    display: none;
+  }
+
+  .ziegel-model-card {
+    transition: none;
+  }
+
+}
+```
