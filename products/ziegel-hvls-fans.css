@@ -1247,3 +1247,68 @@ body {
     padding-left: 0;
     padding-right: 0;
 }
+/* =====================================
+   ZIEGEL HERO BACKGROUND VIDEO
+===================================== */
+
+.ziegel-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #071a2d;
+}
+
+/* Video background */
+.ziegel-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.4;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Professional dark overlay */
+.ziegel-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(4, 18, 32, 0.88) 0%,
+        rgba(5, 25, 44, 0.68) 50%,
+        rgba(5, 25, 44, 0.48) 100%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Keep hero content above video */
+.ziegel-hero-grid {
+    position: relative;
+    z-index: 2;
+}
+
+/* Keep decorative elements above background */
+.ziegel-hero .airflow-orbit,
+.ziegel-hero .hero-bottom-wave {
+    z-index: 1;
+}
+
+/* Remove old animated fan illustration */
+.ziegel-hero .airflow-visual {
+    display: none !important;
+}
+
+/* Mobile video positioning */
+@media (max-width: 768px) {
+    .ziegel-hero-video {
+        object-position: center;
+    }
+
+    .ziegel-video-overlay {
+        background: rgba(4, 18, 32, 0.72);
+    }
+}
